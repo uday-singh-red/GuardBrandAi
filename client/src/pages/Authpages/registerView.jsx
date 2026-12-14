@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { FaUser, FaEnvelope, FaLock } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
@@ -47,18 +46,25 @@ export default function RegisterView() {
     try {
       setLoading(true);
 
-      const response = await sendOtpAPI(formData);
-
-      console.log(response.email)
+      const response = await sendOtpAPI({
+        ...formData,
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+      });
 
       if (response.success) {
+        const targetEmail =
+          response?.email || response?.data?.email || formData.email.trim();
+
+        if (targetEmail) {
+          sessionStorage.setItem('pendingVerificationEmail', targetEmail);
+        }
+
         navigate('/verify-otp', {
-          state: {
-            email: response?.email || formData?.email || response?.data?.email,
-          },
+          state: { email: targetEmail },
         });
       } else {
-        setError(response.message);
+        setError(response.message || 'Failed to send OTP.');
       }
     } catch (err) {
       setError(err.message || 'Something went wrong. Please try again.');

@@ -1,49 +1,80 @@
+/* Unified Responsive Navbar */
 
-/* Authentication Navbar */
+.app-navbar,
+.app-navbar *,
+.app-navbar *::before,
+.app-navbar *::after {
+  box-sizing: border-box;
+}
 
-.auth-navbar {
+.app-navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px 16px;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 12px 20px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 
-  background: rgba(255, 253, 250, 0.88);
-  border: 1px solid rgba(228, 217, 226, 0.9);
+  background: rgba(255, 253, 250, 0.9);
+  border: 1px solid rgba(228, 217, 226, 0.95);
   border-radius: 16px;
-  box-shadow: 0 5px 18px rgba(57, 41, 64, 0.04);
+  box-shadow: 0 5px 18px rgba(57, 41, 64, 0.05);
 
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 
-.auth-navbar-label {
+.app-navbar-brand {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.brand-title {
+  color: #392940;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.brand-subtitle {
   color: #82778a;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.02em;
 }
 
-.auth-navbar-actions {
+.app-navbar-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 
-/* Common Button Styling */
-
-.auth-btn {
+.nav-pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
 
-  padding: 9px 19px;
+  padding: 9px 15px;
   border-radius: 10px;
 
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
 
@@ -51,57 +82,99 @@
   background: transparent;
   border: 1px solid transparent;
 
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
 }
 
-/* Hover Effect */
+.nav-pill-btn svg {
+  flex-shrink: 0;
+  font-size: 13px;
+}
 
-.auth-btn:hover {
+.nav-pill-btn:hover {
   background: #f0e7f2;
   color: #5c426f;
   transform: translateY(-1px);
 }
 
-/* Active Button - Same for Login and Register */
-
-.auth-btn.selected {
-  color: #fff;
+.nav-pill-btn.selected {
+  color: #ffffff;
   background: #5c426f;
   border-color: #5c426f;
-  box-shadow: 0 4px 12px rgba(92, 66, 111, 0.18);
+  box-shadow: 0 4px 12px rgba(92, 66, 111, 0.2);
 }
 
-/* Active Button Hover */
-
-.auth-btn.selected:hover {
-  color: #fff;
-  background: #85688f;
-  border-color: #85688f;
+.nav-pill-btn.selected:hover {
+  color: #ffffff;
+  background: #775a8c;
+  border-color: #775a8c;
 }
 
-.auth-btn:focus-visible {
+.nav-pill-btn.logout-pill-btn {
+  color: #8a2c38;
+  background: rgba(138, 44, 56, 0.06);
+  border-color: rgba(138, 44, 56, 0.2);
+}
+
+.nav-pill-btn.logout-pill-btn:hover:not(:disabled) {
+  background: #8a2c38;
+  color: #ffffff;
+  border-color: #8a2c38;
+}
+
+.nav-pill-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.nav-pill-btn:focus-visible {
   outline: 3px solid rgba(92, 66, 111, 0.3);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
-/* Responsive Design */
+/* Tablet & Mobile Responsive */
 
-@media (max-width: 480px) {
-  .auth-navbar {
-    padding: 11px 12px;
-    gap: 8px;
+@media (max-width: 900px) {
+  .app-navbar {
+    padding: 12px 14px;
+    gap: 10px;
   }
 
-  .auth-navbar-label {
-    font-size: 10px;
+  .app-navbar-brand {
+    width: 100%;
+    justify-content: space-between;
   }
 
-  .auth-navbar-actions {
+  .app-navbar-actions {
+    width: 100%;
+    justify-content: flex-start;
     gap: 6px;
   }
 
-  .auth-btn {
-    padding: 8px 11px;
+  .nav-pill-btn {
+    flex: 1 1 calc(50% - 6px);
+    padding: 9px 10px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-navbar {
+    padding: 10px 10px;
+    border-radius: 12px;
+  }
+
+  .brand-title {
+    font-size: 14px;
+  }
+
+  .brand-subtitle {
     font-size: 11px;
+  }
+
+  .nav-pill-btn {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    padding: 9px 12px;
+    font-size: 12px;
   }
 }
