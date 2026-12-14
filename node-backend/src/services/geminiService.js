@@ -1,6 +1,5 @@
 // src/services/geminiRagService.js
 const { GoogleGenAI } = require('@google/genai');
-const GuidelineChunk = require('../models/GuidelineChunk');
 require('dotenv').config();
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });

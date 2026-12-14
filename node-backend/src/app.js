@@ -28,22 +28,25 @@ app.use(cors({
     return callback(null, true);
   },
   credentials: true, // Cookies aur credentials ke liye bohot zaroori hai
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+  methods: ['GET', 'POST', 'PUT', 'DELETE','PATCH'],
+  allowedHeaders: ['Content-Type', 'Authorization','x-api-key']
 }));
 
 
 
 app.use(express.json());
 
-const adminRoutes = require('./routes/adminRoutes');
-app.use('/api/admin', adminRoutes);
+// const adminRoutes = require('./routes/adminRoutes')
+// app.use('/api/admin', adminRoutes);
+
+const ragRoutes = require('./routes/ragRoutes');
+app.use('/api/rag', ragRoutes);
 
 const userRoutes = require('./routes/userRoutes');
 app.use('/api/user', userRoutes);
 
 const auditRoutes = require('./routes/auditRoutes');
-app.use('/api', auditRoutes); 
+app.use('/api/audit', auditRoutes);
 
 const submissionRoutes = require('./routes/submissionRoutes'); // (Apne path ke hisab se check kar lena)
 

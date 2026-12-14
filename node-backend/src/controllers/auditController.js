@@ -1,40 +1,67 @@
 const { parseUserInput } = require('../utils/inputParser');
-const { auditContentWithGemini } = require('../services/auditService');
+const { auditContentWithRAG } = require('../services/auditService');
 
 async function handleAuditRequest(req, res) {
     try {
-        
-        console.log('📥 Incoming audit request received...');
+        console.log('📥 Incoming RAG audit request received...');
 
-        // 1. Frontend se header mein aayi hui custom key ya fallback to .env
-    const userApiKey = req.headers['x-api-key'] || process.env.GEMINI_API_KEY;
+        const userApiKey = req.headers['x-api-key'] || process.env.GEMINI_API_KEY;
+        if (!userApiKey) {
+            return res.status(400).json({
+                success: false,
+                message: 'Gemini API key is missing. Please provide x-api-key header or configure GEMINI_API_KEY.'
+            });
+        }
 
+        const userId = req.user?.userId ;
+        const categoryId = req.body?.categoryId || req.query?.categoryId;
 
-    if (!userApiKey) {
-      return res.status(400).json({
-        success: false,
-        message: 'Gemini API key is missing. Please enter your key in the top banner or configure GEMINI_API_KEY in .env'
-      });
-    }
+        if (!userId) {
+            return res.status(401).json({
+                success: false,
+                message: 'Unauthorized: user context is missing.'
+            });
+        }
 
-        // 1. User input parse karo (chahe file ho ya text)
+        if (!categoryId) {
+            return res.status(400).json({
+                success: false,
+                message: 'categoryId is required to audit against brand guidelines.'
+            });
+        }
+
+        // 1. PDF / TXT / text input parse karo
         const userText = await parseUserInput(req);
 
-        // 2. Gemini audit service ko call karo
-        const result = await auditContentWithGemini(userText,userApiKey);
-
-        // 3. Response client ko bhej do
-        return res.status(200).json({
-            success: true,
-            message: 'Audit completed successfully!',
-            data: result
+        // 2. Chunking + Vector Search + Gemini RAG Audit
+        const result = await auditContentWithRAG({
+            userText,
+            categoryId,
+            userId,
+            userApiKey
         });
 
+        return res.status(200).json({
+            success: true,
+            message: 'RAG audit completed successfully!',
+            data: result
+        });
     } catch (error) {
-        console.error('Controller Error:', error.message);
-        return res.status(500).json({
+        console.error('Audit Controller Error:', error.message);
+
+        const statusCode =
+            error.message.includes('Invalid category') || error.message.includes('unauthorized')
+                ? 403
+                : error.message.includes('required') ||
+                  error.message.includes('Unsupported') ||
+                  error.message.includes('Insufficient') ||
+                  error.message.includes('PDF')
+                ? 400
+                : 500;
+
+        return res.status(statusCode).json({
             success: false,
-            error: error.message
+            message: error.message
         });
     }
 }
